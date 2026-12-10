@@ -1,0 +1,15 @@
+{% extends "notes/base.html" %}
+
+{% block title %}Edit {{ note.title }}{% endblock %}
+
+{% block content %}
+    <h1>Edit note</h1>
+
+    <form method="post" class="note-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button" type="submit">Save changes</button>
+    </form>
+
+    <p><a class="button button-secondary" href="{% url 'note_list' %}">Cancel</a></p>
+{% endblock %}

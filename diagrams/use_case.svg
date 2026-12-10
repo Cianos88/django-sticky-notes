@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+  <title id="title">Sticky Notes use case diagram</title>
+  <desc id="desc">A user creates, reads, edits and deletes sticky notes in the Django application.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #263238; }
+      .heading { font-size: 30px; font-weight: 700; }
+      .label { font-size: 20px; }
+      .boundary { fill: #f8fafc; stroke: #476579; stroke-width: 3; }
+      .usecase { fill: #fff3a6; stroke: #8a7841; stroke-width: 2; }
+      .link { stroke: #475569; stroke-width: 2.5; }
+    </style>
+  </defs>
+  <rect width="1000" height="620" fill="#ffffff"/>
+  <text x="500" y="52" text-anchor="middle" class="heading">Sticky Notes — Use Case Diagram</text>
+  <rect x="300" y="90" width="620" height="480" rx="18" class="boundary"/>
+  <text x="610" y="126" text-anchor="middle" class="label" font-weight="700">Sticky Notes Application</text>
+  <circle cx="145" cy="275" r="30" fill="none" stroke="#263238" stroke-width="4"/>
+  <path d="M145 305 V400 M95 340 H195 M145 400 L105 465 M145 400 L185 465" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round"/>
+  <text x="145" y="505" text-anchor="middle" class="label">User</text>
+  <line x1="195" y1="320" x2="390" y2="205" class="link"/>
+  <line x1="195" y1="340" x2="390" y2="295" class="link"/>
+  <line x1="195" y1="365" x2="390" y2="390" class="link"/>
+  <line x1="195" y1="390" x2="390" y2="485" class="link"/>
+  <ellipse cx="595" cy="205" rx="205" ry="43" class="usecase"/>
+  <text x="595" y="212" text-anchor="middle" class="label">Create a note</text>
+  <ellipse cx="595" cy="295" rx="205" ry="43" class="usecase"/>
+  <text x="595" y="302" text-anchor="middle" class="label">View the notes list</text>
+  <ellipse cx="595" cy="390" rx="205" ry="43" class="usecase"/>
+  <text x="595" y="397" text-anchor="middle" class="label">Edit a note</text>
+  <ellipse cx="595" cy="485" rx="205" ry="43" class="usecase"/>
+  <text x="595" y="492" text-anchor="middle" class="label">Delete a note</text>
+</svg>

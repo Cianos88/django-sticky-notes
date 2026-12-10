@@ -1,0 +1,30 @@
+{% extends "notes/base.html" %}
+
+{% block title %}Sticky Notes{% endblock %}
+
+{% block content %}
+    <h1>My Sticky Notes</h1>
+
+    <form method="post" class="note-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button" type="submit">Add note</button>
+    </form>
+
+    {% for note in notes %}
+        <article>
+            <h2>{{ note.title }}</h2>
+            <p>{{ note.content }}</p>
+
+            <div class="note-actions">
+                <form method="post" action="{% url 'note_delete' note.pk %}">
+                    {% csrf_token %}
+                    <button class="button button-danger" type="submit">Delete</button>
+                </form>
+                <a class="button button-secondary" href="{% url 'note_edit' note.pk %}">Edit</a>
+            </div>
+        </article>
+    {% empty %}
+        <p>No notes yet.</p>
+    {% endfor %}
+{% endblock %}

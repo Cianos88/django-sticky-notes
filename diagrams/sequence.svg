@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="1526" viewBox="0 0 1350 1526" role="img" aria-labelledby="title desc">
+  <title id="title">Sticky Notes CRUD sequence diagram</title>
+  <desc id="desc">Four sequence flows show how a user reads, creates, edits and deletes notes through the browser, Django views, NoteForm and database.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #263238; }
+      .heading { font-size: 30px; font-weight: 700; }
+      .participant { fill: #eef4f7; stroke: #476579; stroke-width: 2; }
+      .actor { font-size: 18px; font-weight: 700; }
+      .section { font-size: 17px; font-weight: 700; }
+      .msg { stroke: #334155; stroke-width: 2; marker-end: url(#arrow); }
+      .return { stroke: #64748b; stroke-width: 2; stroke-dasharray: 7 5; marker-end: url(#arrow); }
+      .lifeline { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 6 6; }
+      .label { font-size: 13px; }
+    </style>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#334155" /></marker>
+  </defs>
+  <rect width="1350" height="1526" fill="#ffffff" />
+  <text x="675" y="46" text-anchor="middle" class="heading">Sticky Notes - CRUD Sequence Diagram</text>
+  <rect x="45" y="78" width="150" height="52" rx="9" class="participant" /><text x="120" y="110" text-anchor="middle" class="actor">User</text>
+  <rect x="290" y="78" width="170" height="52" rx="9" class="participant" /><text x="375" y="110" text-anchor="middle" class="actor">Browser</text>
+  <rect x="555" y="78" width="190" height="52" rx="9" class="participant" /><text x="650" y="110" text-anchor="middle" class="actor">Django view</text>
+  <rect x="840" y="78" width="170" height="52" rx="9" class="participant" /><text x="925" y="110" text-anchor="middle" class="actor">NoteForm</text>
+  <rect x="1105" y="78" width="170" height="52" rx="9" class="participant" /><text x="1190" y="110" text-anchor="middle" class="actor">Database</text>
+  <rect x="42" y="172" width="1266" height="190" rx="14" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1" />
+  <rect x="42" y="376" width="1266" height="334" rx="14" fill="#f0fdf4" stroke="#cbd5e1" stroke-width="1" />
+  <rect x="42" y="724" width="1266" height="454" rx="14" fill="#fffbeb" stroke="#cbd5e1" stroke-width="1" />
+  <rect x="42" y="1192" width="1266" height="286" rx="14" fill="#fef2f2" stroke="#cbd5e1" stroke-width="1" />
+  <line x1="120" y1="130" x2="120" y2="1504" class="lifeline" />
+  <line x1="375" y1="130" x2="375" y2="1504" class="lifeline" />
+  <line x1="650" y1="130" x2="650" y2="1504" class="lifeline" />
+  <line x1="925" y1="130" x2="925" y2="1504" class="lifeline" />
+  <line x1="1190" y1="130" x2="1190" y2="1504" class="lifeline" />
+  <text x="66" y="199" class="section">READ - View the notes list</text>
+  <line x1="120" y1="222" x2="375" y2="222" class="msg" />
+  <text x="247.5" y="217" text-anchor="middle" class="label">Open notes page</text>
+  <line x1="375" y1="246" x2="650" y2="246" class="msg" />
+  <text x="512.5" y="241" text-anchor="middle" class="label">GET /</text>
+  <line x1="650" y1="270" x2="1190" y2="270" class="msg" />
+  <text x="920" y="265" text-anchor="middle" class="label">Fetch all notes</text>
+  <line x1="1190" y1="294" x2="650" y2="294" class="return" />
+  <text x="920" y="289" text-anchor="middle" class="label">Return saved notes</text>
+  <line x1="650" y1="318" x2="375" y2="318" class="return" />
+  <text x="512.5" y="313" text-anchor="middle" class="label">Render list and form</text>
+  <line x1="375" y1="342" x2="120" y2="342" class="return" />
+  <text x="247.5" y="337" text-anchor="middle" class="label">Display saved notes</text>
+  <text x="66" y="403" class="section">CREATE - Add a note</text>
+  <line x1="120" y1="426" x2="375" y2="426" class="msg" />
+  <text x="247.5" y="421" text-anchor="middle" class="label">Enter a Man Utd note and submit</text>
+  <line x1="375" y1="450" x2="650" y2="450" class="msg" />
+  <text x="512.5" y="445" text-anchor="middle" class="label">POST / with title and content</text>
+  <line x1="650" y1="474" x2="925" y2="474" class="msg" />
+  <text x="787.5" y="469" text-anchor="middle" class="label">Validate submitted fields</text>
+  <line x1="925" y1="498" x2="650" y2="498" class="return" />
+  <text x="787.5" y="493" text-anchor="middle" class="label">Form is valid</text>
+  <line x1="650" y1="522" x2="1190" y2="522" class="msg" />
+  <text x="920" y="517" text-anchor="middle" class="label">Insert new Note</text>
+  <line x1="1190" y1="546" x2="650" y2="546" class="return" />
+  <text x="920" y="541" text-anchor="middle" class="label">Save complete</text>
+  <line x1="650" y1="570" x2="375" y2="570" class="return" />
+  <text x="512.5" y="565" text-anchor="middle" class="label">Redirect to /</text>
+  <line x1="375" y1="594" x2="650" y2="594" class="msg" />
+  <text x="512.5" y="589" text-anchor="middle" class="label">GET / after redirect</text>
+  <line x1="650" y1="618" x2="1190" y2="618" class="msg" />
+  <text x="920" y="613" text-anchor="middle" class="label">Fetch refreshed notes</text>
+  <line x1="1190" y1="642" x2="650" y2="642" class="return" />
+  <text x="920" y="637" text-anchor="middle" class="label">Return list including new note</text>
+  <line x1="650" y1="666" x2="375" y2="666" class="return" />
+  <text x="512.5" y="661" text-anchor="middle" class="label">Render updated list</text>
+  <line x1="375" y1="690" x2="120" y2="690" class="return" />
+  <text x="247.5" y="685" text-anchor="middle" class="label">Show the new note</text>
+  <text x="66" y="751" class="section">UPDATE - Edit a note</text>
+  <line x1="120" y1="774" x2="375" y2="774" class="msg" />
+  <text x="247.5" y="769" text-anchor="middle" class="label">Select Edit</text>
+  <line x1="375" y1="798" x2="650" y2="798" class="msg" />
+  <text x="512.5" y="793" text-anchor="middle" class="label">GET /&lt;id&gt;/edit/</text>
+  <line x1="650" y1="822" x2="1190" y2="822" class="msg" />
+  <text x="920" y="817" text-anchor="middle" class="label">Fetch selected note</text>
+  <line x1="1190" y1="846" x2="650" y2="846" class="return" />
+  <text x="920" y="841" text-anchor="middle" class="label">Return note fields</text>
+  <line x1="650" y1="870" x2="375" y2="870" class="return" />
+  <text x="512.5" y="865" text-anchor="middle" class="label">Show prefilled edit form</text>
+  <line x1="120" y1="894" x2="375" y2="894" class="msg" />
+  <text x="247.5" y="889" text-anchor="middle" class="label">Submit changed values</text>
+  <line x1="375" y1="918" x2="650" y2="918" class="msg" />
+  <text x="512.5" y="913" text-anchor="middle" class="label">POST /&lt;id&gt;/edit/</text>
+  <line x1="650" y1="942" x2="925" y2="942" class="msg" />
+  <text x="787.5" y="937" text-anchor="middle" class="label">Validate edited fields</text>
+  <line x1="925" y1="966" x2="650" y2="966" class="return" />
+  <text x="787.5" y="961" text-anchor="middle" class="label">Form is valid</text>
+  <line x1="650" y1="990" x2="1190" y2="990" class="msg" />
+  <text x="920" y="985" text-anchor="middle" class="label">Update Note</text>
+  <line x1="1190" y1="1014" x2="650" y2="1014" class="return" />
+  <text x="920" y="1009" text-anchor="middle" class="label">Save complete</text>
+  <line x1="650" y1="1038" x2="375" y2="1038" class="return" />
+  <text x="512.5" y="1033" text-anchor="middle" class="label">Redirect to /</text>
+  <line x1="375" y1="1062" x2="650" y2="1062" class="msg" />
+  <text x="512.5" y="1057" text-anchor="middle" class="label">GET / after redirect</text>
+  <line x1="650" y1="1086" x2="1190" y2="1086" class="msg" />
+  <text x="920" y="1081" text-anchor="middle" class="label">Fetch refreshed notes</text>
+  <line x1="1190" y1="1110" x2="650" y2="1110" class="return" />
+  <text x="920" y="1105" text-anchor="middle" class="label">Return updated notes</text>
+  <line x1="650" y1="1134" x2="375" y2="1134" class="return" />
+  <text x="512.5" y="1129" text-anchor="middle" class="label">Render updated list</text>
+  <line x1="375" y1="1158" x2="120" y2="1158" class="return" />
+  <text x="247.5" y="1153" text-anchor="middle" class="label">Show the edited note</text>
+  <text x="66" y="1219" class="section">DELETE - Remove a note</text>
+  <line x1="120" y1="1242" x2="375" y2="1242" class="msg" />
+  <text x="247.5" y="1237" text-anchor="middle" class="label">Select Delete</text>
+  <line x1="375" y1="1266" x2="650" y2="1266" class="msg" />
+  <text x="512.5" y="1261" text-anchor="middle" class="label">POST /&lt;id&gt;/delete/</text>
+  <line x1="650" y1="1290" x2="1190" y2="1290" class="msg" />
+  <text x="920" y="1285" text-anchor="middle" class="label">Delete selected Note</text>
+  <line x1="1190" y1="1314" x2="650" y2="1314" class="return" />
+  <text x="920" y="1309" text-anchor="middle" class="label">Delete complete</text>
+  <line x1="650" y1="1338" x2="375" y2="1338" class="return" />
+  <text x="512.5" y="1333" text-anchor="middle" class="label">Redirect to /</text>
+  <line x1="375" y1="1362" x2="650" y2="1362" class="msg" />
+  <text x="512.5" y="1357" text-anchor="middle" class="label">GET / after redirect</text>
+  <line x1="650" y1="1386" x2="1190" y2="1386" class="msg" />
+  <text x="920" y="1381" text-anchor="middle" class="label">Fetch remaining notes</text>
+  <line x1="1190" y1="1410" x2="650" y2="1410" class="return" />
+  <text x="920" y="1405" text-anchor="middle" class="label">Return remaining notes</text>
+  <line x1="650" y1="1434" x2="375" y2="1434" class="return" />
+  <text x="512.5" y="1429" text-anchor="middle" class="label">Render updated list</text>
+  <line x1="375" y1="1458" x2="120" y2="1458" class="return" />
+  <text x="247.5" y="1453" text-anchor="middle" class="label">Show list without deleted note</text>
+</svg>

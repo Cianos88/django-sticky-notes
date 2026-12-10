@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img" aria-labelledby="title desc">
+  <title id="title">Sticky Notes class diagram</title>
+  <desc id="desc">Class diagram showing Note, NoteForm, views and their relationships in the Django sticky notes application.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #263238; }
+      .heading { font-size: 30px; font-weight: 700; }
+      .classbox { fill: #f8fafc; stroke: #476579; stroke-width: 2.5; }
+      .classhead { fill: #dceaf1; stroke: #476579; stroke-width: 2.5; }
+      .name { font-size: 21px; font-weight: 700; }
+      .body { font-size: 17px; }
+      .link { stroke: #334155; stroke-width: 2.5; marker-end: url(#arrow); }
+      .dash { stroke: #64748b; stroke-width: 2; stroke-dasharray: 8 6; marker-end: url(#arrow); }
+      .caption { font-size: 15px; fill: #475569; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="1100" height="700" fill="#ffffff"/>
+  <text x="550" y="52" text-anchor="middle" class="heading">Sticky Notes — Class Diagram</text>
+  <rect x="85" y="130" width="330" height="300" rx="8" class="classbox"/>
+  <path d="M85 138 Q85 130 93 130 H407 Q415 130 415 138 V184 H85 Z" class="classhead"/>
+  <text x="250" y="166" text-anchor="middle" class="name">Note</text>
+  <text x="110" y="225" class="body">+ id: BigAutoField</text>
+  <text x="110" y="260" class="body">+ title: CharField (max 200)</text>
+  <text x="110" y="295" class="body">+ content: TextField</text>
+  <line x1="85" y1="322" x2="415" y2="322" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="110" y="360" class="body">+ __str__(): str</text>
+  <text x="110" y="397" class="caption">One database row represents one note.</text>
+
+  <rect x="675" y="130" width="340" height="245" rx="8" class="classbox"/>
+  <path d="M675 138 Q675 130 683 130 H1007 Q1015 130 1015 138 V184 H675 Z" class="classhead"/>
+  <text x="845" y="166" text-anchor="middle" class="name">NoteForm</text>
+  <text x="700" y="225" class="body">Inherits: ModelForm</text>
+  <text x="700" y="260" class="body">Uses model: Note</text>
+  <text x="700" y="295" class="body">Fields: title, content</text>
+  <text x="700" y="340" class="caption">Validates submitted data and saves notes.</text>
+
+  <rect x="390" y="500" width="330" height="145" rx="8" class="classbox"/>
+  <path d="M390 508 Q390 500 398 500 H712 Q720 500 720 508 V554 H390 Z" class="classhead"/>
+  <text x="555" y="536" text-anchor="middle" class="name">Views</text>
+  <text x="415" y="590" class="body">note_list · note_edit · note_delete</text>
+  <text x="415" y="620" class="caption">Handle requests and render templates.</text>
+
+  <line x1="675" y1="260" x2="415" y2="260" class="link"/>
+  <text x="545" y="246" text-anchor="middle" class="caption">ModelForm for</text>
+  <line x1="470" y1="500" x2="400" y2="430" class="dash"/>
+  <text x="420" y="472" class="caption">queries / saves</text>
+  <line x1="640" y1="500" x2="820" y2="375" class="dash"/>
+  <text x="725" y="450" class="caption">uses form</text>
+</svg>
